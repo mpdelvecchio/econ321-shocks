@@ -1,6 +1,10 @@
 // ECON 321 shocks practice: receives submissions from the website and saves
 // them in this Google Sheet, one row per submission, on the "Submissions" tab.
 
+// The spreadsheet that collects submissions. Leave "" if this script was made
+// from the sheet itself (Extensions -> Apps Script); otherwise paste the ID from
+// the sheet's address: docs.google.com/spreadsheets/d/<ID>/edit
+const SHEET_ID = "1mXJXseMopBMqgZskZCxktkWACduldsf8JAqGwylPkg4";
 const TAB = "Submissions";
 const HEADERS = ["Timestamp", "Name", "Comments & Feedback"];
 
@@ -28,7 +32,7 @@ function doGet() {
 }
 
 function sheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(TAB);
   if (!sh) {
     sh = ss.insertSheet(TAB);
